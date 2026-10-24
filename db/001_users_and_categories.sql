@@ -18,6 +18,6 @@ CREATE TABLE categories(
 );
 INSERT INTO categories (category_name) VALUES ('Gropa në rrugë');
 INSERT INTO categories (category_name) VALUES ('Mbeturina');
-INSERT INTO categories (category_name) VALUES ('Ndriqim i prishur');
+INSERT INTO categories (category_name) VALUES ('Ndriçim i prishur');
 INSERT INTO categories (category_name) VALUES ('Semafor me defekt');
-INSERT INTO categories (category_name) VALUES ('Tjera');
+INSERT INTO categories (category_name) VALUES ('Tjetër');
