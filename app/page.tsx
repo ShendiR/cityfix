@@ -1,18 +1,36 @@
-import { pool } from "@/lib/db";
+import Link from "next/link";
+import { getCurrentUser, type Role } from "@/lib/session";
+import { logout } from "./logout/actions";
+
+const roleLabels: Record<Role, string> = {
+  citizen: "Qytetar",
+  staff: "Staf përgjegjës",
+  admin: "Administrator",
+};
 
 export default async function Home() {
-  const result = await pool.query<{ id: number; category_name: string }>(
-    "SELECT id, category_name FROM categories ORDER BY id",
-  );
+  const user = await getCurrentUser();
 
   return (
     <main>
       <h1>CityFix</h1>
-      <ul>
-        {result.rows.map((c) => (
-          <li key={c.id}>{c.category_name}</li>
-        ))}
-      </ul>
+      <p>Platformë për raportimin dhe menaxhimin e problemeve urbane.</p>
+
+      {user ? (
+        <>
+          <p>
+            Mirë se vini, {user.fullName} ({roleLabels[user.role]}).
+          </p>
+          <form action={logout}>
+            <button type="submit">Dil</button>
+          </form>
+        </>
+      ) : (
+        <p>
+          <Link href="/login">Kyçu</Link> ose{" "}
+          <Link href="/register">regjistrohu</Link>.
+        </p>
+      )}
     </main>
   );
 }
