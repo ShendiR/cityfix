@@ -34,7 +34,13 @@ export default function ReportForm({ categories }: { categories: Category[] }) {
 
       <label htmlFor="lng">Longitude</label>
       <input id="lng" name="lng" type="text" defaultValue="21.1655" required />
-
+      <label htmlFor="photo">Foto (opsionale, maksimumi 5 MB)</label>
+      <input
+        id="photo"
+        name="photo"
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+      />
       {state.error && <p role="alert">{state.error}</p>}
       <button type="submit" disabled={pending}>
         Dërgo raportin

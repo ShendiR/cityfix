@@ -21,6 +21,7 @@ export default async function MyReportsPage() {
           <thead>
             <tr>
               <th>Nr.</th>
+              <th>Foto</th>
               <th>Kategoria</th>
               <th>Përshkrimi</th>
               <th>Statusi</th>
@@ -31,6 +32,20 @@ export default async function MyReportsPage() {
             {reports.map((r) => (
               <tr key={r.id}>
                 <td>{r.id}</td>
+                <td>
+                  {r.photoPath ? (
+                    <a href={`/uploads/${r.photoPath}`}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`/uploads/${r.photoPath}`}
+                        alt="Foto e problemit"
+                        width={80}
+                      />
+                    </a>
+                  ) : (
+                    "-"
+                  )}
+                </td>
                 <td>{r.categoryName}</td>
                 <td>{r.description}</td>
                 <td>{statusLabels[r.status] ?? r.status}</td>

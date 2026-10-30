@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { requireRole } from "@/lib/auth";
 import { createReport } from "@/lib/reports";
 import { parseCoordinates } from "@/lib/validation";
-
+import { deletePhoto, savePhoto } from "@/lib/uploads";
 export type ReportState = { error?: string };
 
 export async function submitReport(
@@ -31,6 +31,15 @@ export async function submitReport(
       error: "Lokacioni nuk është i vlefshëm (duhet të jetë në Kosovë).",
     };
   }
+  let photoPath: string | null = null;
+  const photo = formData.get("photo");
+  if (photo instanceof File && photo.size > 0) {
+    const saved = await savePhoto(photo);
+    if ("error" in saved) {
+      return { error: saved.error };
+    }
+    photoPath = saved.filename;
+  }
 
   try {
     await createReport({
@@ -39,8 +48,12 @@ export async function submitReport(
       description,
       lat: coords.lat,
       lng: coords.lng,
+      photoPath,
     });
   } catch (err) {
+    if (photoPath) {
+      await deletePhoto(photoPath);
+    }
     if ((err as { code?: string }).code === "23503") {
       return { error: "Kategoria e zgjedhur nuk ekziston." };
     }
