@@ -21,6 +21,16 @@ export default async function Home() {
           <p>
             Mirë se vini, {user.fullName} ({roleLabels[user.role]}).
           </p>
+          {user.role === "citizen" && (
+            <p>
+              <Link href="/reports">Raportet e mia</Link> ·{" "}
+              <Link href="/reports/new">Raporto një problem</Link>
+            </p>
+          )}
+          {user.role === "staff" && <Link href="/staff">Paneli i stafit</Link>}
+          {user.role === "admin" && (
+            <Link href="/admin">Paneli i administratorit</Link>
+          )}
           <form action={logout}>
             <button type="submit">Dil</button>
           </form>

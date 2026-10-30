@@ -36,3 +36,36 @@ export async function createReport(input: NewReport): Promise<number> {
     client.release();
   }
 }
+export type MyReport = {
+  id: number;
+  description: string;
+  status: string;
+  createdAt: Date;
+  categoryName: string;
+};
+
+export async function getReportsByUser(userId: number): Promise<MyReport[]> {
+  const result = await pool.query<{
+    id: number;
+    description: string;
+    status: string;
+    created_at: Date;
+    category_name: string;
+  }>(
+    `SELECT r.id, r.description, r.status, r.created_at, c.category_name
+     FROM reports r
+     JOIN categories c ON c.id = r.category_id
+     WHERE r.user_id = $1
+     ORDER BY r.created_at DESC
+    `,
+    [userId],
+  );
+
+  return result.rows.map((row) => ({
+    id: row.id,
+    description: row.description,
+    status: row.status,
+    createdAt: row.created_at,
+    categoryName: row.category_name,
+  }));
+}

@@ -1,0 +1,45 @@
+import Link from "next/link";
+import { requireRole } from "@/lib/auth";
+import { getReportsByUser } from "@/lib/reports";
+import { statusLabels } from "@/lib/labels";
+
+export default async function MyReportsPage() {
+  const user = await requireRole(["citizen"]);
+  const reports = await getReportsByUser(user.id);
+
+  return (
+    <main className="wide">
+      <h1>Raportet e mia</h1>
+      <p>
+        <Link href="/reports/new">Raporto një problem të ri</Link>
+      </p>
+
+      {reports.length === 0 ? (
+        <p>Nuk keni raportuar ende asnjë problem.</p>
+      ) : (
+        <table>
+          <thead>
+            <tr>
+              <th>Nr.</th>
+              <th>Kategoria</th>
+              <th>Përshkrimi</th>
+              <th>Statusi</th>
+              <th>Data</th>
+            </tr>
+          </thead>
+          <tbody>
+            {reports.map((r) => (
+              <tr key={r.id}>
+                <td>{r.id}</td>
+                <td>{r.categoryName}</td>
+                <td>{r.description}</td>
+                <td>{statusLabels[r.status] ?? r.status}</td>
+                <td>{r.createdAt.toLocaleDateString("sq-AL")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </main>
+  );
+}
