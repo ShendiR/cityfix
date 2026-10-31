@@ -1,28 +1,123 @@
+:root {
+  --primary: #1d4ed8;
+  --primary-dark: #1e3a8a;
+  --primary-light: #eff6ff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+  --background: #f1f5f9;
+  --danger: #b91c1c;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f4f5f7;
-  color: #1a1a1a;
-  line-height: 1.5;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    Arial,
+    sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.55;
 }
 
-main {
-  max-width: 440px;
-  margin: 48px auto;
-  padding: 32px;
-  background: #ffffff;
-  border: 1px solid #dcdfe4;
-  border-radius: 8px;
+a {
+  color: var(--primary);
 }
 
 h1 {
   margin-top: 0;
-  font-size: 1.5rem;
+  font-size: 1.6rem;
+  color: var(--primary-dark);
 }
+
+/* Shiriti i navigimit */
+
+.site-header {
+  background: var(--primary-dark);
+  color: #ffffff;
+}
+
+.site-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 20px;
+}
+
+.site-header a,
+.site-header .link-button {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.site-header a:hover,
+.site-header .link-button:hover {
+  text-decoration: underline;
+}
+
+.brand {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.site-header form {
+  display: inline;
+}
+
+.user-info {
+  padding: 4px 10px;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+}
+
+/* Faqja kryesore e secilës faqe */
+
+main {
+  max-width: 460px;
+  margin: 32px auto;
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+main.wide {
+  max-width: 1000px;
+}
+
+.lead {
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Formularët */
 
 form {
   display: flex;
@@ -32,27 +127,54 @@ form {
 
 label {
   margin-top: 8px;
-  font-weight: bold;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
 }
 
 input,
 select,
 textarea {
-  padding: 10px;
+  padding: 10px 12px;
   font-size: 1rem;
-  border: 1px solid #b8bec7;
-  border-radius: 4px;
+  color: var(--text);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
 }
 
-button {
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+  border-color: var(--primary);
+}
+
+button,
+.button {
+  display: inline-block;
   margin-top: 16px;
-  padding: 10px 16px;
+  padding: 10px 18px;
   font-size: 1rem;
+  font-weight: 600;
   color: #ffffff;
-  background: #1f4e79;
+  text-align: center;
+  text-decoration: none;
+  background: var(--primary);
   border: none;
-  border-radius: 4px;
+  border-radius: 8px;
   cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+  background: var(--primary-dark);
 }
 
 button:disabled {
@@ -60,35 +182,35 @@ button:disabled {
   cursor: not-allowed;
 }
 
+.button.secondary {
+  color: var(--primary);
+  background: var(--primary-light);
+  border: 1px solid var(--primary);
+}
+
+.link-button {
+  margin: 0;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  background: none;
+  border-radius: 0;
+}
+
+.link-button:hover {
+  background: none;
+}
+
 [role="alert"] {
   margin: 8px 0 0;
-  color: #b00020;
-}
-main.wide {
-  max-width: 960px;
-}
-
-table {
-  width: 100%;
-  margin-top: 16px;
-  border-collapse: collapse;
+  padding: 10px 12px;
+  color: var(--danger);
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
 }
 
-th,
-td {
-  padding: 8px 10px;
-  text-align: left;
-  vertical-align: top;
-  border-bottom: 1px solid #dcdfe4;
-}
-
-th {
-  background: #f4f5f7;
-}
-
-a {
-  color: #1f4e79;
-}
+/* Rreshti i kërkimit dhe rezultatet */
 
 .row {
   display: flex;
@@ -114,8 +236,79 @@ a {
 .results button {
   width: 100%;
   margin-top: 4px;
+  font-weight: 400;
   text-align: left;
-  color: #1a1a1a;
-  background: #f4f5f7;
-  border: 1px solid #dcdfe4;
+  color: var(--text);
+  background: var(--primary-light);
+  border: 1px solid var(--border);
+}
+
+.results button:hover {
+  background: #dbeafe;
+}
+
+/* Tabelat */
+
+table {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+  color: var(--primary-dark);
+  background: var(--primary-light);
+}
+
+/* Etiketat e statuseve */
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+.badge-submitted {
+  color: #334155;
+  background: #e2e8f0;
+}
+
+.badge-accepted {
+  color: #1e40af;
+  background: #dbeafe;
+}
+
+.badge-in_progress {
+  color: #9a3412;
+  background: #ffedd5;
+}
+
+.badge-resolved {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.badge-rejected {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+/* Telefoni */
+
+@media (max-width: 600px) {
+  main {
+    margin: 16px 12px;
+    padding: 20px;
+  }
 }

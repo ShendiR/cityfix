@@ -1,15 +1,66 @@
+import Link from "next/link";
 import { requireRole } from "@/lib/auth";
-import { getCategories } from "@/lib/categories";
-import ReportForm from "./ReportForm";
+import { getReportsByUser } from "@/lib/reports";
+import { statusLabels } from "@/lib/labels";
 
-export default async function NewReportPage() {
-  await requireRole(["citizen"]);
-  const categories = await getCategories();
+export default async function MyReportsPage() {
+  const user = await requireRole(["citizen"]);
+  const reports = await getReportsByUser(user.id);
 
   return (
-    <main>
-      <h1>Raporto një problem</h1>
-      <ReportForm categories={categories} />
+    <main className="wide">
+      <h1>Raportet e mia</h1>
+      <p>
+        <Link href="/reports/new" className="button">
+          Raporto një problem të ri
+        </Link>
+      </p>
+
+      {reports.length === 0 ? (
+        <p>Nuk keni raportuar ende asnjë problem.</p>
+      ) : (
+        <table>
+          <thead>
+            <tr>
+              <th>Nr.</th>
+              <th>Foto</th>
+              <th>Kategoria</th>
+              <th>Përshkrimi</th>
+              <th>Statusi</th>
+              <th>Data</th>
+            </tr>
+          </thead>
+          <tbody>
+            {reports.map((r) => (
+              <tr key={r.id}>
+                <td>{r.id}</td>
+                <td>
+                  {r.photoPath ? (
+                    <a href={`/uploads/${r.photoPath}`}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`/uploads/${r.photoPath}`}
+                        alt="Foto e problemit"
+                        width={80}
+                      />
+                    </a>
+                  ) : (
+                    "-"
+                  )}
+                </td>
+                <td>{r.categoryName}</td>
+                <td>{r.description}</td>
+                <td>
+                  <span className={`badge badge-${r.status}`}>
+                    {statusLabels[r.status] ?? r.status}
+                  </span>
+                </td>
+                <td>{r.createdAt.toLocaleDateString("sq-AL")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
     </main>
   );
 }

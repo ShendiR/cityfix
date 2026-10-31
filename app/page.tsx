@@ -1,12 +1,5 @@
 import Link from "next/link";
-import { getCurrentUser, type Role } from "@/lib/session";
-import { logout } from "./logout/actions";
-
-const roleLabels: Record<Role, string> = {
-  citizen: "Qytetar",
-  staff: "Staf përgjegjës",
-  admin: "Administrator",
-};
+import { getCurrentUser } from "@/lib/session";
 
 export default async function Home() {
   const user = await getCurrentUser();
@@ -14,32 +7,31 @@ export default async function Home() {
   return (
     <main>
       <h1>CityFix</h1>
-      <p>Platformë për raportimin dhe menaxhimin e problemeve urbane.</p>
+      <p className="lead">
+        Raportoni gropa, mbeturina, ndriçim të prishur dhe probleme të tjera
+        urbane. Ndiqni zgjidhjen e tyre hap pas hapi.
+      </p>
 
-      {user ? (
-        <>
-          <p>
-            Mirë se vini, {user.fullName} ({roleLabels[user.role]}).
-          </p>
-          {user.role === "citizen" && (
-            <p>
-              <Link href="/reports">Raportet e mia</Link> ·{" "}
-              <Link href="/reports/new">Raporto një problem</Link>
-            </p>
-          )}
-          {user.role === "staff" && <Link href="/staff">Paneli i stafit</Link>}
-          {user.role === "admin" && (
-            <Link href="/admin">Paneli i administratorit</Link>
-          )}
-          <form action={logout}>
-            <button type="submit">Dil</button>
-          </form>
-        </>
-      ) : (
-        <p>
-          <Link href="/login">Kyçu</Link> ose{" "}
-          <Link href="/register">regjistrohu</Link>.
-        </p>
+      {!user && (
+        <div className="actions">
+          <Link href="/register" className="button">
+            Regjistrohu
+          </Link>
+          <Link href="/login" className="button secondary">
+            Kyçu
+          </Link>
+        </div>
+      )}
+
+      {user?.role === "citizen" && (
+        <div className="actions">
+          <Link href="/reports/new" className="button">
+            Raporto një problem
+          </Link>
+          <Link href="/reports" className="button secondary">
+            Raportet e mia
+          </Link>
+        </div>
       )}
     </main>
   );
