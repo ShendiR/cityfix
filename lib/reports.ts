@@ -81,3 +81,58 @@ export async function getReportsByUser(userId: number): Promise<MyReport[]> {
     photoPath: row.photo_path,
   }));
 }
+
+export type PublicReport = {
+  id: number;
+  description: string;
+  status: string;
+  createdAt: string;
+  categoryName: string;
+  photoPath: string | null;
+  lat: number;
+  lng: number;
+};
+
+export type PublicFilters = {
+  categoryId: number | null;
+  status: string | null;
+};
+
+export async function getPublicReports(
+  filters: PublicFilters,
+): Promise<PublicReport[]> {
+  const result = await pool.query<{
+    id: number;
+    description: string;
+    status: string;
+    created_at: Date;
+    photo_path: string | null;
+    category_name: string;
+    lat: number;
+    lng: number;
+  }>(
+    `SELECT r.id, r.description, r.status, r.created_at, r.photo_path,
+            c.category_name,
+            ST_Y(r.location::geometry) AS lat,
+            ST_X(r.location::geometry) AS lng
+     FROM reports r
+     JOIN categories c ON c.id = r.category_id
+     WHERE r.status <> 'rejected'
+       AND ($1::int IS NULL OR r.category_id = $1)
+       AND ($2::text IS NULL OR r.status = $2)
+     ORDER BY r.created_at DESC
+     LIMIT 500`,
+    [filters.categoryId, filters.status],
+  );
+
+  return result.rows.map((row) => ({
+    id: row.id,
+    description: row.description,
+    status: row.status,
+    createdAt: row.created_at.toISOString(),
+    categoryName: row.category_name,
+    photoPath: row.photo_path,
+    lat: row.lat,
+    lng: row.lng,
+  }));
+}

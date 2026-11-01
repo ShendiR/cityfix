@@ -14,6 +14,7 @@ export default async function Nav() {
         </Link>
 
         <nav>
+          <Link href="/map">Harta</Link>
           {user ? (
             <>
               {user.role === "citizen" && (

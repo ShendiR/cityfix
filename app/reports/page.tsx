@@ -11,7 +11,9 @@ export default async function MyReportsPage() {
     <main className="wide">
       <h1>Raportet e mia</h1>
       <p>
-        <Link href="/reports/new">Raporto një problem të ri</Link>
+        <Link href="/reports/new" className="button">
+          Raporto një problem të ri
+        </Link>
       </p>
 
       {reports.length === 0 ? (
@@ -48,7 +50,11 @@ export default async function MyReportsPage() {
                 </td>
                 <td>{r.categoryName}</td>
                 <td>{r.description}</td>
-                <td>{statusLabels[r.status] ?? r.status}</td>
+                <td>
+                  <span className={`badge badge-${r.status}`}>
+                    {statusLabels[r.status] ?? r.status}
+                  </span>
+                </td>
                 <td>{r.createdAt.toLocaleDateString("sq-AL")}</td>
               </tr>
             ))}
