@@ -362,3 +362,42 @@ th {
   font-size: 0.9rem;
   color: var(--muted);
 }
+
+.inline-form {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.inline-form select {
+  padding: 6px 8px;
+}
+
+.inline-form button {
+  margin-top: 0;
+  padding: 6px 12px;
+}
+
+.notice {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+}
+
+.badge-citizen {
+  color: #334155;
+  background: #e2e8f0;
+}
+
+.badge-staff {
+  color: #1e40af;
+  background: #dbeafe;
+}
+
+.badge-admin {
+  color: #5b21b6;
+  background: #ede9fe;
+}
