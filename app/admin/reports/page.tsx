@@ -127,12 +127,15 @@ export default async function AdminReportsPage({
               <th>Caktuar te</th>
               <th>Cakto</th>
               <th>Data</th>
+              <th></th>
             </tr>
           </thead>
           <tbody>
             {reports.map((r) => (
               <tr key={r.id}>
-                <td>{r.id}</td>
+                <td>
+                  <Link href={`/reports/${r.id}`}>{r.id}</Link>
+                </td>
                 <td>
                   {r.photoPath ? (
                     <a href={`/uploads/${r.photoPath}`}>
@@ -186,7 +189,14 @@ export default async function AdminReportsPage({
                     "-"
                   )}
                 </td>
-                <td>{r.createdAt.toLocaleDateString("sq-AL")}</td>
+                <td>
+                  <Link
+                    href={`/reports/${r.id}`}
+                    className="button secondary small"
+                  >
+                    Detaje
+                  </Link>
+                </td>
               </tr>
             ))}
           </tbody>

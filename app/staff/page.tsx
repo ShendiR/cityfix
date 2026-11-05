@@ -1,7 +1,7 @@
 import { getAssignedReports } from "@/lib/assignments";
 import { requireRole } from "@/lib/auth";
 import { statusLabels } from "@/lib/labels";
-
+import Link from "next/link";
 export default async function StaffPage() {
   const user = await requireRole(["staff"]);
   const reports = await getAssignedReports(user.id);
@@ -27,12 +27,15 @@ export default async function StaffPage() {
               <th>Vendndodhja</th>
               <th>Statusi</th>
               <th>Përditësuar</th>
+              <th></th>
             </tr>
           </thead>
           <tbody>
             {reports.map((r) => (
               <tr key={r.id}>
-                <td>{r.id}</td>
+                <td>
+                  <Link href={`/reports/${r.id}`}>{r.id}</Link>
+                </td>
                 <td>
                   {r.photoPath ? (
                     <a href={`/uploads/${r.photoPath}`}>
@@ -64,7 +67,14 @@ export default async function StaffPage() {
                     {statusLabels[r.status] ?? r.status}
                   </span>
                 </td>
-                <td>{r.updatedAt.toLocaleDateString("sq-AL")}</td>
+                <td>
+                  <Link
+                    href={`/reports/${r.id}`}
+                    className="button secondary small"
+                  >
+                    Detaje
+                  </Link>
+                </td>
               </tr>
             ))}
           </tbody>

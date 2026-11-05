@@ -103,9 +103,9 @@ main {
 }
 
 main.wide {
-  max-width: 1000px;
+  max-width: 1200px;
+  overflow-x: auto;
 }
-
 .lead {
   font-size: 1.1rem;
   color: var(--muted);
@@ -400,4 +400,62 @@ th {
 .badge-admin {
   color: #5b21b6;
   background: #ede9fe;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 16px 0;
+}
+
+.details dt {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0;
+}
+
+.timeline {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  border-left: 3px solid var(--primary-light);
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 0 16px 18px;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: -9px;
+  width: 12px;
+  height: 12px;
+  background: var(--primary);
+  border-radius: 50%;
+}
+
+.timeline time {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.timeline .note {
+  margin: 4px 0 0;
+  padding: 6px 10px;
+  background: var(--primary-light);
+  border-radius: 6px;
+}
+
+.button.small {
+  margin-top: 0;
+  padding: 4px 12px;
+  font-size: 0.9rem;
 }
