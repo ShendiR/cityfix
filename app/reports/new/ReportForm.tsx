@@ -1,8 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import type { Category } from "@/lib/categories";
+import { statusLabels } from "@/lib/labels";
 import { submitReport, type ReportState } from "./actions";
 import type { MapFocus, Position } from "./LocationPicker";
 
@@ -12,6 +13,14 @@ const LocationPicker = dynamic(() => import("./LocationPicker"), {
 });
 
 type SearchResult = { label: string; lat: number; lng: number };
+type SimilarItem = {
+  id: number;
+  description: string;
+  status: string;
+  meters: number;
+  lat: number;
+  lng: number;
+};
 
 const initialState: ReportState = {};
 
@@ -20,11 +29,42 @@ export default function ReportForm({ categories }: { categories: Category[] }) {
     submitReport,
     initialState,
   );
+  const [categoryId, setCategoryId] = useState("");
   const [position, setPosition] = useState<Position | null>(null);
   const [focus, setFocus] = useState<MapFocus | null>(null);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [mapMessage, setMapMessage] = useState("");
+  const [similar, setSimilar] = useState<SimilarItem[]>([]);
+
+  useEffect(() => {
+    if (!categoryId || !position) {
+      return;
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const response = await fetch(
+          `/api/similar?category=${categoryId}&lat=${position.lat}&lng=${position.lng}`,
+          { signal: controller.signal },
+        );
+        if (!response.ok) {
+          setSimilar([]);
+          return;
+        }
+        const data = await response.json();
+        setSimilar(data.results);
+      } catch {
+        // kërkesa u ndërpre ose dështoi: sugjerimet janë opsionale
+      }
+    }, 400);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [categoryId, position]);
+
+  const visibleSimilar = categoryId && position ? similar : [];
 
   function locateMe() {
     setMapMessage("");
@@ -77,7 +117,13 @@ export default function ReportForm({ categories }: { categories: Category[] }) {
   return (
     <form action={formAction}>
       <label htmlFor="categoryId">Kategoria</label>
-      <select id="categoryId" name="categoryId" required defaultValue="">
+      <select
+        id="categoryId"
+        name="categoryId"
+        required
+        value={categoryId}
+        onChange={(event) => setCategoryId(event.target.value)}
+      >
         <option value="" disabled>
           Zgjidhni kategorinë
         </option>
@@ -133,7 +179,12 @@ export default function ReportForm({ categories }: { categories: Category[] }) {
       )}
       {mapMessage && <p id="map-message">{mapMessage}</p>}
 
-      <LocationPicker value={position} focus={focus} onChange={setPosition} />
+      <LocationPicker
+        value={position}
+        focus={focus}
+        similar={visibleSimilar}
+        onChange={setPosition}
+      />
       <input type="hidden" name="lat" value={position?.lat ?? ""} />
       <input type="hidden" name="lng" value={position?.lng ?? ""} />
       <p id="position-info">
@@ -141,6 +192,28 @@ export default function ReportForm({ categories }: { categories: Category[] }) {
           ? `Zgjedhur: ${position.lat.toFixed(5)}, ${position.lng.toFixed(5)}`
           : "Klikoni në hartë për të zgjedhur vendin e saktë."}
       </p>
+
+      {visibleSimilar.length > 0 && (
+        <div className="similar">
+          <strong>Raporte të ngjashme afër (brenda 200 m):</strong>
+          <ul>
+            {visibleSimilar.map((s) => (
+              <li key={s.id}>
+                Nr. {s.id} · {s.meters} m larg ·{" "}
+                <span className={`badge badge-${s.status}`}>
+                  {statusLabels[s.status] ?? s.status}
+                </span>
+                <br />
+                <span className="muted">{s.description}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="muted">
+            Nëse është i njëjti problem, nuk ka nevojë ta raportoni përsëri.
+            Përndryshe, vazhdoni.
+          </p>
+        </div>
+      )}
 
       <label htmlFor="photo">Foto (opsionale, maksimumi 5 MB)</label>
       <input

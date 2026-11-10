@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import {
   CircleMarker,
   MapContainer,
+  Popup,
   TileLayer,
   useMap,
   useMapEvents,
@@ -12,6 +13,12 @@ import {
 
 export type Position = { lat: number; lng: number };
 export type MapFocus = Position & { zoom: number };
+export type SimilarMarker = {
+  id: number;
+  lat: number;
+  lng: number;
+  meters: number;
+};
 
 const PRISHTINA: [number, number] = [42.6629, 21.1655];
 const KOSOVO_BOUNDS: [[number, number], [number, number]] = [
@@ -41,12 +48,14 @@ function FlyTo({ target }: { target: MapFocus | null }) {
 type LocationPickerProps = {
   value: Position | null;
   focus: MapFocus | null;
+  similar: SimilarMarker[];
   onChange: (position: Position) => void;
 };
 
 export default function LocationPicker({
   value,
   focus,
+  similar,
   onChange,
 }: LocationPickerProps) {
   return (
@@ -63,6 +72,22 @@ export default function LocationPicker({
       />
       <ClickHandler onPick={onChange} />
       <FlyTo target={focus} />
+      {similar.map((s) => (
+        <CircleMarker
+          key={s.id}
+          center={[s.lat, s.lng]}
+          radius={9}
+          pathOptions={{
+            color: "#ea580c",
+            fillColor: "#ea580c",
+            fillOpacity: 0.7,
+          }}
+        >
+          <Popup>
+            Raport i ngjashëm nr. {s.id}, {s.meters} m larg
+          </Popup>
+        </CircleMarker>
+      ))}
       {value && <CircleMarker center={[value.lat, value.lng]} radius={10} />}
     </MapContainer>
   );
