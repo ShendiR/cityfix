@@ -471,3 +471,39 @@ th {
   margin: 8px 0;
   padding-left: 18px;
 }
+
+.count {
+  display: inline-block;
+  min-width: 20px;
+  margin-left: 6px;
+  padding: 0 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  color: #ffffff;
+  background: #dc2626;
+  border-radius: 999px;
+}
+
+.notifications {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notifications li {
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.notifications li.unread {
+  background: var(--primary-light);
+  border-left: 4px solid var(--primary);
+}
+
+.notifications time {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+}

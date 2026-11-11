@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { roleLabels } from "@/lib/labels";
+import { countUnread } from "@/lib/notifications";
 import { getCurrentUser } from "@/lib/session";
 import { logout } from "./logout/actions";
 
 export default async function Nav() {
   const user = await getCurrentUser();
+  const unread = user ? await countUnread(user.id) : 0;
 
   return (
     <header className="site-header">
@@ -29,6 +31,10 @@ export default async function Nav() {
               {user.role === "admin" && (
                 <Link href="/admin">Paneli i administratorit</Link>
               )}
+              <Link href="/notifications">
+                Njoftime
+                {unread > 0 && <span className="count">{unread}</span>}
+              </Link>
               <span className="user-info">
                 {user.fullName} · {roleLabels[user.role]}
               </span>

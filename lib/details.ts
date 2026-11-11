@@ -1,4 +1,5 @@
 import { pool } from "@/lib/db";
+import { createNotification, statusMessage } from "@/lib/notifications";
 import type { CurrentUser } from "@/lib/session";
 
 export type ReportDetails = {
@@ -186,15 +187,21 @@ export async function changeStatus(
     const report = await client.query<{
       status: string;
       assigned_to: number | null;
-    }>("SELECT status, assigned_to FROM reports WHERE id = $1 FOR UPDATE", [
-      reportId,
-    ]);
+      user_id: number;
+    }>(
+      "SELECT status, assigned_to, user_id FROM reports WHERE id = $1 FOR UPDATE",
+      [reportId],
+    );
     if (report.rowCount === 0) {
       await client.query("ROLLBACK");
       return { error: "not_found" };
     }
 
-    const { status: oldStatus, assigned_to: assignedTo } = report.rows[0];
+    const {
+      status: oldStatus,
+      assigned_to: assignedTo,
+      user_id: reporterId,
+    } = report.rows[0];
 
     const isAdmin = user.role === "admin";
     const isAssignedStaff = user.role === "staff" && assignedTo === user.id;
@@ -218,6 +225,15 @@ export async function changeStatus(
        VALUES ($1, $2, 'status_changed', $3, $4, $5)`,
       [reportId, user.id, oldStatus, newStatus, cleanNote || null],
     );
+
+    if (reporterId !== user.id) {
+      await createNotification(
+        client,
+        reporterId,
+        reportId,
+        statusMessage(reportId, newStatus, cleanNote),
+      );
+    }
 
     await client.query("COMMIT");
     return { ok: true };

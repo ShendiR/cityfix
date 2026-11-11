@@ -1,4 +1,5 @@
 import { pool } from "@/lib/db";
+import { createNotification, statusMessage } from "@/lib/notifications";
 
 export type StaffMember = { id: number; fullName: string };
 
@@ -25,15 +26,21 @@ export async function assignReport(
     const report = await client.query<{
       status: string;
       assigned_to: number | null;
-    }>("SELECT status, assigned_to FROM reports WHERE id = $1 FOR UPDATE", [
-      reportId,
-    ]);
+      user_id: number;
+    }>(
+      "SELECT status, assigned_to, user_id FROM reports WHERE id = $1 FOR UPDATE",
+      [reportId],
+    );
     if (report.rowCount === 0) {
       await client.query("ROLLBACK");
       return { error: "not_found" };
     }
 
-    const { status, assigned_to: currentStaffId } = report.rows[0];
+    const {
+      status,
+      assigned_to: currentStaffId,
+      user_id: reporterId,
+    } = report.rows[0];
     if (status === "resolved" || status === "rejected") {
       await client.query("ROLLBACK");
       return { error: "closed" };
@@ -66,6 +73,14 @@ export async function assignReport(
          VALUES ($1, $2, 'status_changed', 'submitted', 'accepted')`,
         [reportId, adminId],
       );
+      if (reporterId !== adminId) {
+        await createNotification(
+          client,
+          reporterId,
+          reportId,
+          statusMessage(reportId, "accepted", ""),
+        );
+      }
     } else {
       await client.query(
         "UPDATE reports SET assigned_to = $2, updated_at = now() WHERE id = $1",
@@ -78,6 +93,12 @@ export async function assignReport(
          (report_id, changed_by, event_type, assigned_to)
        VALUES ($1, $2, 'assigned', $3)`,
       [reportId, adminId, staffId],
+    );
+    await createNotification(
+      client,
+      staffId,
+      reportId,
+      `Ju është caktuar raporti nr. ${reportId}.`,
     );
 
     await client.query("COMMIT");
