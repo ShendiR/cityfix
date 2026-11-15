@@ -9,7 +9,9 @@ import {
   type HistoryEntry,
 } from "@/lib/details";
 import { statusLabels } from "@/lib/labels";
+import { canSend, getMessages } from "@/lib/messages";
 import { changeStatusAction } from "./actions";
+import Chat from "./Chat";
 
 const messages: Record<string, { text: string; ok: boolean }> = {
   ok: { text: "Statusi u ndryshua me sukses.", ok: true },
@@ -84,6 +86,8 @@ export default async function ReportDetailsPage({
 
   const history = await getReportHistory(reportId);
   const nextStatuses = allowedNextStatuses(user, report);
+  const chatMessages = await getMessages(reportId);
+  const chatCanSend = canSend(user, report);
   const isCitizenOwner =
     user.id === report.reporterId && user.role === "citizen";
 
@@ -153,6 +157,14 @@ export default async function ReportDetailsPage({
           </li>
         ))}
       </ol>
+
+      <h2>Biseda</h2>
+      <Chat
+        reportId={report.id}
+        currentUserId={user.id}
+        initialMessages={chatMessages}
+        initialCanSend={chatCanSend}
+      />
 
       {nextStatuses.length > 0 && (
         <>

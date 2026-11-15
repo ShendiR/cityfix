@@ -507,3 +507,72 @@ th {
   font-size: 0.85rem;
   color: var(--muted);
 }
+
+.chat {
+  margin: 8px 0 16px;
+  padding: 12px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 340px;
+  padding: 4px;
+  overflow-y: auto;
+}
+
+.bubble {
+  align-self: flex-start;
+  max-width: 75%;
+  padding: 8px 12px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px 12px 12px 2px;
+}
+
+.bubble.mine {
+  align-self: flex-end;
+  color: #ffffff;
+  background: var(--primary);
+  border-color: var(--primary);
+  border-radius: 12px 12px 2px 12px;
+}
+
+.bubble p {
+  margin: 2px 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.bubble-author {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.bubble time {
+  display: block;
+  font-size: 0.75rem;
+  text-align: right;
+  opacity: 0.7;
+}
+
+.chat-form {
+  flex-direction: row;
+  align-items: flex-end;
+  margin-top: 12px;
+}
+
+.chat-form textarea {
+  flex: 1;
+  resize: vertical;
+}
+
+.chat-form button {
+  margin-top: 0;
+}

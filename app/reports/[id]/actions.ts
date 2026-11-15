@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { changeStatus } from "@/lib/details";
+import { sendMessage, type SendMessageResult } from "@/lib/messages";
 
 export async function changeStatusAction(formData: FormData) {
   const user = await requireUser();
@@ -21,4 +22,22 @@ export async function changeStatusAction(formData: FormData) {
   }
 
   redirect(`/reports/${reportId}?msg=ok`);
+}
+
+export async function sendMessageAction(
+  reportId: number,
+  text: string,
+): Promise<SendMessageResult> {
+  const user = await requireUser();
+
+  if (
+    typeof reportId !== "number" ||
+    !Number.isInteger(reportId) ||
+    reportId < 1 ||
+    typeof text !== "string"
+  ) {
+    return { error: "not_found" };
+  }
+
+  return sendMessage(user, reportId, text);
 }

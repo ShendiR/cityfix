@@ -15,6 +15,27 @@ export async function createNotification(
   );
 }
 
+// Si createNotification, por nuk e krijon nëse përdoruesi ka tashmë një
+// njoftim të palexuar të njëjtë për këtë raport (kundër mbushjes me njoftime
+// kur shkëmbehen shumë mesazhe).
+export async function notifyOnce(
+  client: PoolClient,
+  userId: number,
+  reportId: number,
+  message: string,
+): Promise<void> {
+  await client.query(
+    `INSERT INTO notifications (user_id, report_id, message)
+     SELECT $1::int, $2::int, $3::text
+     WHERE NOT EXISTS (
+       SELECT 1 FROM notifications
+       WHERE user_id = $1 AND report_id = $2
+         AND message = $3 AND is_read = false
+     )`,
+    [userId, reportId, message],
+  );
+}
+
 export function statusMessage(
   reportId: number,
   newStatus: string,
