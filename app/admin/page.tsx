@@ -33,6 +33,9 @@ export default async function AdminPage() {
         <Link href="/admin/users" className="button secondary">
           Menaxho përdoruesit
         </Link>
+        <Link href="/admin/stats" className="button secondary">
+          Statistikat
+        </Link>
       </div>
     </main>
   );
