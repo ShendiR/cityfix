@@ -65,7 +65,9 @@ export default async function AdminReportsPage({
     <main className="wide">
       <h1>Raportet</h1>
       <p>
-        <Link href="/admin">← Kthehu te paneli</Link>
+        <Link href="/admin" className="back">
+          ← Kthehu te paneli
+        </Link>
       </p>
 
       {message &&

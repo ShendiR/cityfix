@@ -193,7 +193,9 @@ export default async function ReportDetailsPage({
       )}
 
       <p>
-        <Link href={backHref}>← Kthehu te lista</Link>
+        <Link href={backHref} className="back">
+          ← Kthehu te lista
+        </Link>
       </p>
     </main>
   );

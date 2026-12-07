@@ -133,7 +133,9 @@ export default async function StatsPage() {
       </div>
 
       <p>
-        <Link href="/admin">← Kthehu te paneli</Link>
+        <Link href="/admin" className="back">
+          ← Kthehu te paneli
+        </Link>
       </p>
     </main>
   );
