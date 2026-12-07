@@ -13,11 +13,11 @@ const KOSOVO_BOUNDS: [[number, number], [number, number]] = [
 
 const statusColors: Record<string, string> = {
   submitted: "#64748b",
+  assigned: "#7c3aed",
   accepted: "#1d4ed8",
   in_progress: "#ea580c",
   resolved: "#16a34a",
 };
-
 function formatDate(iso: string): string {
   const date = new Date(iso);
   const day = String(date.getDate()).padStart(2, "0");

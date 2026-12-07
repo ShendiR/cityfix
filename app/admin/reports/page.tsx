@@ -8,12 +8,18 @@ import { assignReportAction } from "./actions";
 
 const ALL_STATUSES = [
   "submitted",
+  "assigned",
   "accepted",
   "in_progress",
   "resolved",
   "rejected",
 ];
-const ASSIGNABLE_STATUSES = ["submitted", "accepted", "in_progress"];
+const ASSIGNABLE_STATUSES = [
+  "submitted",
+  "assigned",
+  "accepted",
+  "in_progress",
+];
 
 const messages: Record<string, { text: string; ok: boolean }> = {
   ok: { text: "Raporti u caktua me sukses.", ok: true },

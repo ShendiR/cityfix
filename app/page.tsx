@@ -114,6 +114,7 @@ export default async function Home() {
             <p className="sample-meta">Gropa në rrugë · Prishtinë</p>
             <ol className="progress">
               <li className="done">E dorëzuar</li>
+              <li className="done">E caktuar</li>
               <li className="done">E pranuar</li>
               <li className="current">Në proces</li>
               <li>E zgjidhur</li>

@@ -951,3 +951,8 @@ main.landing {
     margin-top: -36px;
   }
 }
+
+.badge-assigned {
+  color: #6b21a8;
+  background: #f3e8ff;
+}

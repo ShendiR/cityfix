@@ -3,7 +3,13 @@ import { statusLabels } from "@/lib/labels";
 import { getPublicReports } from "@/lib/reports";
 import MapLoader from "./MapLoader";
 
-const PUBLIC_STATUSES = ["submitted", "accepted", "in_progress", "resolved"];
+const PUBLIC_STATUSES = [
+  "submitted",
+  "assigned",
+  "accepted",
+  "in_progress",
+  "resolved",
+];
 
 export default async function MapPage({
   searchParams,

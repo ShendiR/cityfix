@@ -60,32 +60,28 @@ export async function assignReport(
       return { error: "same" };
     }
 
-    if (status === "submitted") {
-      await client.query(
-        `UPDATE reports
-         SET status = 'accepted', assigned_to = $2, updated_at = now()
-         WHERE id = $1`,
-        [reportId, staffId],
-      );
+    await client.query(
+      `UPDATE reports
+       SET status = 'assigned', assigned_to = $2, updated_at = now()
+       WHERE id = $1`,
+      [reportId, staffId],
+    );
+
+    if (status !== "assigned") {
       await client.query(
         `INSERT INTO report_history
            (report_id, changed_by, event_type, old_status, new_status)
-         VALUES ($1, $2, 'status_changed', 'submitted', 'accepted')`,
-        [reportId, adminId],
+         VALUES ($1, $2, 'status_changed', $3, 'assigned')`,
+        [reportId, adminId, status],
       );
       if (reporterId !== adminId) {
         await createNotification(
           client,
           reporterId,
           reportId,
-          statusMessage(reportId, "accepted", ""),
+          statusMessage(reportId, "assigned", ""),
         );
       }
-    } else {
-      await client.query(
-        "UPDATE reports SET assigned_to = $2, updated_at = now() WHERE id = $1",
-        [reportId, staffId],
-      );
     }
 
     await client.query(

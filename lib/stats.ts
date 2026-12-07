@@ -19,6 +19,7 @@ export type Stats = {
 
 const STATUS_ORDER = [
   "submitted",
+  "assigned",
   "accepted",
   "in_progress",
   "resolved",
@@ -69,7 +70,7 @@ async function loadPerStaff(): Promise<StaffLoad[]> {
     resolved: number;
   }>(
     `SELECT u.full_name AS name,
-            count(*) FILTER (WHERE r.status IN ('accepted', 'in_progress'))::int AS open,
+            count(*) FILTER (WHERE r.status IN ('assigned', 'accepted', 'in_progress'))::int AS open,
             count(*) FILTER (WHERE r.status = 'resolved')::int AS resolved
      FROM users u
      LEFT JOIN reports r ON r.assigned_to = u.id
@@ -107,7 +108,11 @@ export async function getStats(): Promise<Stats> {
 
   return {
     total: byStatus.reduce((sum, row) => sum + row.total, 0),
-    open: count("submitted") + count("accepted") + count("in_progress"),
+    open:
+      count("submitted") +
+      count("assigned") +
+      count("accepted") +
+      count("in_progress"),
     resolved: count("resolved"),
     rejected: count("rejected"),
     avgResolveHours,

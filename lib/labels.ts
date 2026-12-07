@@ -2,6 +2,7 @@ import type { Role } from "@/lib/session";
 
 export const statusLabels: Record<string, string> = {
   submitted: "E dorëzuar",
+  assigned: "E caktuar",
   accepted: "E pranuar",
   in_progress: "Në proces",
   resolved: "E zgjidhur",

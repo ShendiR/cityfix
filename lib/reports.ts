@@ -36,6 +36,12 @@ export async function createReport(input: NewReport): Promise<number> {
       [reportId, input.userId],
     );
 
+    await client.query(
+      `INSERT INTO notifications (user_id, report_id, message)
+       SELECT id, $1::int, $2::text FROM users WHERE role = 'admin'`,
+      [reportId, `Raport i ri nr. ${reportId} pret caktim.`],
+    );
+
     await client.query("COMMIT");
     return reportId;
   } catch (err) {

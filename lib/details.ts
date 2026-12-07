@@ -136,7 +136,8 @@ export async function getReportHistory(
 }
 
 const TRANSITIONS: Record<string, string[]> = {
-  submitted: ["accepted", "rejected"],
+  submitted: ["rejected"],
+  assigned: ["accepted", "rejected"],
   accepted: ["in_progress", "rejected"],
   in_progress: ["resolved"],
 };
@@ -146,8 +147,9 @@ export function allowedNextStatuses(
   report: { status: string; assignedToId: number | null },
 ): string[] {
   const next = TRANSITIONS[report.status] ?? [];
+
   if (user.role === "admin") {
-    return next;
+    return report.status === "submitted" ? next : [];
   }
   if (user.role === "staff" && report.assignedToId === user.id) {
     return next;
@@ -210,7 +212,11 @@ export async function changeStatus(
       return { error: "forbidden" };
     }
 
-    if (!(TRANSITIONS[oldStatus] ?? []).includes(newStatus)) {
+    const allowed = allowedNextStatuses(user, {
+      status: oldStatus,
+      assignedToId: assignedTo,
+    });
+    if (!allowed.includes(newStatus)) {
       await client.query("ROLLBACK");
       return { error: "invalid_transition" };
     }
