@@ -1,0 +1,281 @@
+.nv {
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 1px 8px rgba(15, 23, 42, 0.05);
+}
+
+.nv-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 1200px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.nv a {
+  text-decoration: none;
+}
+
+.nv-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--primary-dark);
+}
+
+.nv-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+  border-radius: 9px;
+}
+
+.nv-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.nv-link {
+  padding: 8px 12px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--muted);
+  border-radius: 8px;
+}
+
+.nv-link:hover {
+  color: var(--primary-dark);
+  background: #f1f5f9;
+}
+
+.nv-link.active {
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.nv-link.cta {
+  color: #ffffff;
+  background: var(--primary);
+}
+
+.nv-link.cta:hover {
+  color: #ffffff;
+  background: var(--primary-dark);
+}
+
+.nv-link.cta.active {
+  color: #ffffff;
+  background: var(--primary-dark);
+}
+
+.nv-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.nv-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--muted);
+  border-radius: 10px;
+}
+
+.nv-icon:hover,
+.nv-icon.active {
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.nv-badge {
+  position: absolute;
+  top: 3px;
+  right: 2px;
+  min-width: 18px;
+  padding: 0 5px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  color: #ffffff;
+  background: #dc2626;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+}
+
+.nv-account {
+  position: relative;
+}
+
+.nv button.nv-account-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 4px 8px 4px 4px;
+  text-align: left;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+}
+
+.nv button.nv-account-button:hover {
+  background: #f8fafc;
+}
+
+.nv-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--primary-dark);
+  border-radius: 50%;
+}
+
+.nv-who {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.nv-who strong {
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.nv-who small {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.nv-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 200px;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+}
+
+.nv-dropdown p {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.nv-dropdown small {
+  color: var(--muted);
+}
+
+.nv-dropdown form {
+  margin: 0;
+}
+
+.nv button.nv-logout {
+  width: 100%;
+  margin: 0;
+  padding: 8px;
+  font-size: 0.9rem;
+  color: #b91c1c;
+  background: #fef2f2;
+}
+
+.nv button.nv-logout:hover {
+  background: #fee2e2;
+}
+
+.nv button.nv-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0 9px;
+  background: transparent;
+  border: 1px solid #e2e8f0;
+}
+
+.nv-burger span {
+  display: block;
+  height: 2px;
+  background: var(--primary-dark);
+  border-radius: 2px;
+}
+
+@media (max-width: 960px) {
+  .nv-links {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px 16px 16px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1);
+  }
+
+  .nv-links.open {
+    display: flex;
+  }
+
+  .nv button.nv-burger {
+    display: flex;
+  }
+
+  .nv-who {
+    display: none;
+  }
+
+  .nv button.nv-account-button {
+    padding: 3px;
+  }
+}
+
+@media (max-width: 420px) {
+  .nv-inner {
+    gap: 12px;
+    padding: 0 12px;
+  }
+
+  .nv-right {
+    gap: 8px;
+  }
+}
