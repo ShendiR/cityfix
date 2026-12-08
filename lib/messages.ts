@@ -1,6 +1,7 @@
 import { pool } from "@/lib/db";
 import { notifyOnce } from "@/lib/notifications";
 import type { CurrentUser } from "@/lib/session";
+import { notifyChat } from "@/lib/chat-events";
 
 export const MAX_MESSAGE_LENGTH = 500;
 
@@ -152,6 +153,7 @@ export async function sendMessage(
       );
     }
 
+    await notifyChat(client, reportId);
     await client.query("COMMIT");
     return { ok: true };
   } catch (err) {

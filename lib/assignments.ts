@@ -1,5 +1,6 @@
 import { pool } from "@/lib/db";
 import { createNotification, statusMessage } from "@/lib/notifications";
+import { notifyChat } from "@/lib/chat-events";
 
 export type StaffMember = { id: number; fullName: string };
 
@@ -96,7 +97,7 @@ export async function assignReport(
       reportId,
       `Ju është caktuar raporti nr. ${reportId}.`,
     );
-
+    await notifyChat(client, reportId);
     await client.query("COMMIT");
     return { ok: true };
   } catch (err) {

@@ -5,8 +5,6 @@ import { roleLabels } from "@/lib/labels";
 import type { ChatMessage } from "@/lib/messages";
 import { sendMessageAction } from "./actions";
 
-const POLL_MS = 4000;
-
 const errorTexts: Record<string, string> = {
   empty: "Shkruani një mesazh.",
   too_long: "Mesazhi është shumë i gjatë (maksimumi 500 shenja).",
@@ -50,13 +48,12 @@ export default function Chat({
   }, [reportId]);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      if (document.visibilityState === "visible") {
-        load();
-      }
-    }, POLL_MS);
-    return () => clearInterval(timer);
-  }, [load]);
+    const source = new EventSource(`/api/reports/${reportId}/stream`);
+
+    source.onopen = () => load();
+    source.onmessage = () => load();
+    return () => source.close();
+  }, [reportId, load]);
 
   useEffect(() => {
     const list = listRef.current;

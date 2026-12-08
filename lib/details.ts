@@ -1,6 +1,7 @@
 import { pool } from "@/lib/db";
 import { createNotification, statusMessage } from "@/lib/notifications";
 import type { CurrentUser } from "@/lib/session";
+import { notifyChat } from "@/lib/chat-events";
 
 export type ReportDetails = {
   id: number;
@@ -241,6 +242,7 @@ export async function changeStatus(
       );
     }
 
+    await notifyChat(client, reportId);
     await client.query("COMMIT");
     return { ok: true };
   } catch (err) {
